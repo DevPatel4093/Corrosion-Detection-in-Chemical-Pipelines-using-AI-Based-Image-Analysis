@@ -1,0 +1,19 @@
+# Phase 5 architecture decision. This file records a selection only; it does
+# not initiate training or download weights.
+model:
+  name: EfficientNetB0
+  framework: tensorflow.keras.applications
+  pretrained_weights: imagenet
+  include_top: false
+  pooling: global_average_pooling
+  input_shape: [224, 224, 3]
+  target_classes: 7
+  initial_backbone_trainable: false
+  preprocessing: built_in_rescaling_0_to_255
+
+decision:
+  status: selected_for_future_transfer_learning
+  alternatives_considered:
+    - MobileNetV2
+    - ResNet50
+  evaluation_requirement: "Validate against the held-out test set before declaring production readiness."

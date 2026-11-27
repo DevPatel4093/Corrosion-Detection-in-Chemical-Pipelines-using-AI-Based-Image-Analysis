@@ -1,0 +1,25 @@
+# The dataset stays outside this repository. Scripts resolve this path relative
+# to this configuration file, so the project remains portable after cloning.
+dataset_root: "../../Corrosion Detection in Chemical Pipelines Final Dataset"
+
+expected_splits:
+  - train
+  - test
+
+# Folder names in the supplied dataset mapped to the canonical project labels.
+class_mapping:
+  normal: Normal
+  corroded: Corrosion
+  rust: Rust
+  crack: Crack
+  paint damage: Paint Damage
+  surface wear: Surface Wear
+  leakage: Leakage
+
+allowed_extensions:
+  - .jpg
+  - .jpeg
+  - .png
+
+minimum_width: 32
+minimum_height: 32

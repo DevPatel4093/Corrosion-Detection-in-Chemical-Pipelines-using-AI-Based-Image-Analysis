@@ -1,0 +1,31 @@
+# Training settings for the selected EfficientNetB0 transfer-learning model.
+data:
+  image_size: 224
+  batch_size: 32
+  validation_split: 0.20
+  split_seed: 42
+  cache_in_memory: false
+
+model:
+  weights: imagenet
+  dropout_rate: 0.30
+  dense_units: 256
+  backbone_trainable: false
+
+optimization:
+  epochs: 25
+  learning_rate: 0.001
+
+callbacks:
+  early_stopping:
+    monitor: val_loss
+    patience: 6
+    min_delta: 0.0001
+  reduce_lr_on_plateau:
+    monitor: val_loss
+    factor: 0.5
+    patience: 3
+    min_learning_rate: 0.000001
+  model_checkpoint:
+    monitor: val_loss
+    save_best_only: true

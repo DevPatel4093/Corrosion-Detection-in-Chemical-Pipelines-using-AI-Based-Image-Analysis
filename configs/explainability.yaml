@@ -1,0 +1,5 @@
+# Grad-CAM settings for the selected EfficientNetB0 architecture.
+gradcam:
+  target_layer: top_activation
+  colormap: jet
+  overlay_alpha: 0.45
