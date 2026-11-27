@@ -1,89 +1,105 @@
-# Corrosion Detection in Chemical Pipelines
+# AI-Based Corrosion and Surface Defect Detection in Chemical Pipelines🏭⚠️🛢️📊
 
-An end-to-end TensorFlow/Keras computer-vision project for classifying chemical pipeline surface conditions and defects. The system will combine a custom CNN, transfer learning, evaluation, Grad-CAM explanations, severity estimation, maintenance recommendations, report generation, and a Streamlit interface.
+An AI-powered image classification system that detects corrosion and different surface defects in chemical pipelines using deep learning, CNN-based image classification, and Grad-CAM explainability.
 
-## Target Classes
+## 📌 Project Overview
 
-1. Normal
-2. Corrosion
-3. Rust
-4. Crack
-5. Paint Damage
-6. Surface Wear
-7. Leakage
+Chemical pipelines are widely used in industries for transporting chemicals and other materials. Over time, pipeline surfaces may develop corrosion, cracks, rust, paint damage, and other defects that can affect their condition and reliability.
 
-## Prerequisites
+Traditional inspection methods often require manual observation, which can be time-consuming and dependent on human expertise.
 
-- Python 3.11 or later
-- `pip` 23 or later
-- A GPU with a compatible TensorFlow installation is optional but recommended for training
+This project aims to develop an AI-based pipeline inspection system that analyzes uploaded pipeline surface images and classifies them into different defect categories. It also uses Grad-CAM to visualize the image regions that contribute to the model's prediction.
 
-Create and activate a virtual environment, then install the project dependencies:
+The system provides an interactive web interface built using Streamlit, allowing users to upload images, view predictions, examine confidence scores, and visualize Grad-CAM heatmaps.
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+## 🎯 Project Objectives
 
-## Project Structure
+- Develop an image-based pipeline surface defect classification system.
+- Identify multiple types of pipeline surface conditions.
+- Apply CNN-based deep learning for image classification.
+- Use image preprocessing to prepare input images for model inference.
+- Implement Grad-CAM for explainable AI visualization.
+- Develop an interactive Streamlit application.
+- Maintain a local history of image predictions.
+
+## 🔍 Defect Categories
+
+The system is designed to classify pipeline images into seven categories:
+
+| No. | Category | Description |
+|---|---|---|
+| 1 | Normal | Pipeline surface without an identified defect |
+| 2 | Corroded | Surface showing corrosion-related deterioration |
+| 3 | Crack | Visible cracks or fractures on the surface |
+| 4 | Leakage | Visible signs associated with leakage |
+| 5 | Paint Damage | Damaged, peeled, or deteriorated paint |
+| 6 | Rust | Visible rust formation on the surface |
+| 7 | Surface Wear | General surface deterioration or wear |
+
+## ⚙️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| TensorFlow | Deep learning framework |
+| Keras | Model loading and inference |
+| CNN | Image classification |
+| Grad-CAM | Model explainability |
+| NumPy | Numerical operations |
+| Pillow (PIL) | Image loading and processing |
+| Streamlit | Interactive web application |
+| Pandas / CSV | Prediction history management |
+| Git and GitHub | Version control and project hosting |
+
+## 🧠 System Workflow
+
+The project follows the workflow below:
+
+1. **Dataset Collection:** Collect and organize pipeline surface images into the required defect categories.
+2. **Dataset Preparation:** Organize the images into training and testing datasets.
+3. **Image Preprocessing:** Convert images into RGB format, resize them to the required dimensions, and prepare numerical input tensors.
+4. **Model Training:** Train the CNN-based image classification model using the prepared dataset.
+5. **Model Evaluation:** Evaluate the trained model using appropriate classification metrics.
+6. **Image Upload:** Allow users to upload pipeline images through the Streamlit interface.
+7. **Defect Prediction:** Pass the uploaded image to the trained model to predict its category.
+8. **Grad-CAM Visualization:** Generate a heatmap and overlay to explain which regions influenced the prediction.
+9. **Prediction History:** Store prediction metadata in a local CSV file.
+
+## 🏗️ Project Architecture
 
 ```text
-Minor Project-II Project Files/
-├── app/                         # Streamlit user interface (Phase 8)
-│   ├── assets/                  # Static UI assets such as images and styling
-│   └── components/              # Reusable Streamlit presentation components
-├── artifacts/                   # Generated, non-source outputs; excluded from version control
-│   ├── gradcam/                 # Saved Grad-CAM heatmaps and overlays
-│   ├── metrics/                 # Evaluation metrics, confusion matrices, and summaries
-│   ├── models/                  # Model checkpoints and exported Keras models
-│   ├── plots/                   # Training and evaluation visualizations
-│   └── reports/                 # Generated inspection reports
-├── configs/                     # YAML configuration for data, models, and training runs
-├── data/                        # Local dataset workspace; do not commit image data
-│   ├── external/                # Source datasets kept in their original form
-│   ├── interim/                 # Temporary, validated, or split data during preparation
-│   ├── processed/               # Final model-ready datasets and metadata
-│   └── raw/                     # Immutable incoming CPSD v2.0 image data
-├── docs/                        # Project documentation, experiment notes, and deployment guides
-├── logs/                        # Local runtime and training logs
-├── notebooks/                   # Exploratory analysis and one-off experiments only
-├── scripts/                     # Small command-line entry points for repeatable workflows
-├── src/
-│   └── pipeline_inspection/     # Importable production application package
-│       ├── data/                # Dataset validation, preparation, and augmentation modules
-│       ├── evaluation/          # Metrics, visualizations, and evaluation workflows
-│       ├── explainability/      # Grad-CAM generation and visualization code
-│       ├── models/              # Custom CNN and transfer-learning model factories
-│       ├── services/            # Severity, recommendations, reports, and inference orchestration
-│       ├── training/            # Training configuration, callbacks, and execution workflows
-│       └── utils/               # Shared helpers with no domain-specific business logic
-└── tests/                       # Automated tests mirroring the source package where useful
+                 Pipeline Surface Image
+                           |
+                           v
+                  Dataset Preparation
+                           |
+                           v
+                    Preprocessing
+                           |
+                           v
+                    CNN Model
+                           |
+                           v
+                 Defect Classification
+                           |
+              +------------+------------+
+              |                         |
+              v                         v
+       Prediction Result           Grad-CAM
+              |                         |
+              |                    Heatmap
+              |                         |
+              |                    Overlay
+              +------------+------------+
+                           |
+                           v
+                  Streamlit Application
+                           |
+              +------------+------------+
+              |                         |
+              v                         v
+         Display Results          Prediction History
 ```
-
-## Folder Responsibilities
-
-Source code belongs under `src/pipeline_inspection`, which keeps it importable and prevents application code from being coupled to notebooks or Streamlit. `scripts` contains thin, repeatable entry points; the underlying logic remains in `src`. `configs` stores run settings separately from code, allowing experiments to be reproduced without editing Python files.
-
-The `data` folders distinguish immutable inputs from temporary work and final model-ready outputs. The supplied dataset currently lives outside this project workspace and will be registered and prepared in the next phase without modifying the original files. `artifacts` and `logs` hold reproducible outputs and are intentionally separate from source code. `notebooks` are for exploration only; validated functionality graduates to `src` with tests.
-
-## Required Libraries
-
-| Library | Purpose |
-| --- | --- |
-| TensorFlow / Keras | CNN and transfer-learning model development, training, and inference |
-| NumPy | Numerical arrays and tensor-adjacent data handling |
-| Pandas | Dataset manifests, labels, and experiment tables |
-| OpenCV | Image validation, preprocessing, and image operations |
-| Pillow | Image file loading and format handling |
-| scikit-learn | Data splitting and classification evaluation metrics |
-| Matplotlib and Seaborn | Training, class distribution, and evaluation visualizations |
-| PyYAML | Configuration-file parsing |
-| Streamlit | Interactive deployment interface |
-| ReportLab | PDF inspection-report generation |
-| tqdm | Progress feedback for long-running local operations |
-| pytest and Ruff | Automated testing and code-quality checks |
 
 ## Intended Workflow
 
@@ -96,18 +112,166 @@ Dataset intake -> validation and class mapping -> preprocessing and augmentation
 
 Each workflow stage will write its outputs to a predictable location, record its configuration, and avoid changing the raw dataset. The final inference flow will be: image upload -> quality checks and preprocessing -> classification -> Grad-CAM -> severity estimate -> maintenance recommendation -> downloadable inspection report.
 
-## Development Order
+## ✨ Key Features
 
-1. **Phase 1: Architecture** - Create the repository layout, documentation, and dependencies. Complete.
-2. **Phase 2: Dataset preparation** - Inspect the supplied dataset, validate labels and image quality, create manifests, and define reproducible train/validation/test handling.
-3. **Phase 3: Augmentation and input pipeline** - Implement configurable Keras preprocessing and training-only augmentation.
-4. **Phase 4: Baseline CNN** - Build, train, and validate a custom CNN baseline.
-5. **Phase 5: Transfer learning** - Implement and compare pretrained TensorFlow/Keras backbones.
-6. **Phase 6: Evaluation** - Produce class-level metrics, confusion matrices, and error analysis.
-7. **Phase 7: Explainable AI and services** - Add Grad-CAM, severity estimation, recommendations, and reports.
-8. **Phase 8: Deployment** - Build and verify the Streamlit application.
-9. **Phase 9: Final quality and documentation** - Add tests, reproducibility instructions, and final project documentation.
+### 1. Multi-Class Defect Classification
 
-## Phase Status
+The trained model predicts the pipeline image category from the seven supported classes.
 
-Phases 1-9 have established the architecture, data-quality tooling, curation utilities, EDA scripts, EfficientNetB0 selection, training and evaluation pipelines, Grad-CAM explainability, and a responsive Streamlit inspection application. No training run or test-set evaluation has been performed in this environment. Await approval before beginning the next implementation phase.
+### 2. Image Upload and Preview
+
+Users can upload pipeline images in supported formats:
+
+- JPG
+- JPEG
+- PNG
+
+The uploaded image is displayed in the application before prediction.
+
+### 3. Prediction and Confidence Score
+
+The application displays:
+
+- Predicted defect category
+- Prediction confidence score
+- Class-wise prediction probabilities
+
+### 4. Grad-CAM Explainability
+
+Grad-CAM (Gradient-weighted Class Activation Mapping) is used to visualize the image regions that contribute to the model's prediction.
+
+The application generates:
+
+- Grad-CAM heatmap
+- Heatmap overlay on the original image
+
+This makes the model's prediction easier to interpret.
+
+### 5. Prediction History
+
+The application maintains a local CSV-based prediction history.
+
+The stored information includes:
+
+- Prediction timestamp
+- Uploaded filename
+- SHA-256 image hash
+- Predicted class
+- Confidence score
+
+The SHA-256 hash provides a fingerprint of the uploaded image and can help identify identical image content.
+
+## 🛠️ Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or another Python version compatible with the project's installed dependencies
+- pip
+- Git
+- A code editor such as Visual Studio Code
+
+### Step 1: Navigate to the Project Directory
+
+```bash
+cd Corrosion Detetction in Chemical Pipelines using AI-Based Image Analysis
+```
+
+### Step 2: Create a Virtual Environment (Recommended)
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### Step 3: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 4: Configure the Project
+
+Check the configuration files and ensure that:
+
+- The dataset paths are correct.
+- The model checkpoint path points to the trained `.keras` model.
+- The image size matches the model's training configuration.
+- The Grad-CAM target layer and other explainability settings are correctly configured.
+
+### Step 5: Run the Streamlit Application
+
+```bash
+streamlit run app/app.py
+```
+
+The application will open in your default web browser.
+
+## 📂 Project Structure
+
+The following is a representative structure of the project:
+
+```text
+Pipeline-Defect-Detection/
+│
+├── app/
+│   └── app.py
+│
+├── configs/
+│   ├── dataset.yaml
+│   ├── training.yaml
+│   └── explainability.yaml
+│
+├── scripts/
+│
+├── src/
+│   └── pipeline_inspection/
+│       ├── data/
+│       ├── explainability/
+│       ├── services/
+│       └── utils/
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+Source code belongs under `src/pipeline_inspection`, which keeps it importable and prevents application code from being coupled to notebooks or Streamlit. `scripts` contains thin, repeatable entry points; the underlying logic remains in `src`. `configs` stores run settings separately from code, allowing experiments to be reproduced without editing Python files.
+
+## 📊 Model Evaluation
+
+The classification model should be evaluated using appropriate performance metrics:
+
+| Metric | Purpose |
+|---|---|
+| Accuracy | Measures overall correct predictions |
+| Precision | Measures how many positive predictions are correct for a class |
+| Recall | Measures how many actual class samples are identified |
+| F1-Score | Balances precision and recall |
+| Confusion Matrix | Shows correct and incorrect predictions across classes |
+
+Actual evaluation results should be reported based on the final model's test-set evaluation. Prediction confidence should not be treated as overall model accuracy.
+
+## 🚀 Future Enhancements
+
+The project can be extended with the following features:
+
+- **Corrosion Severity Estimation:** Classify corrosion into mild, moderate, and severe levels using validated severity labels.
+- **Defect Area Segmentation:** Identify and outline the exact affected regions of pipeline images.
+- **Corrosion Percentage Estimation:** Estimate the percentage of the surface affected by corrosion using segmentation.
+- **Real-Time Detection:** Integrate webcam, mobile camera, or CCTV-based inspection.
+- **Mobile Application:** Develop a mobile application for field inspections.
+- **Maintenance Recommendation System:** Provide preliminary maintenance guidance based on detected defects.
+- **Predictive Maintenance:** Analyze historical inspection records to estimate future maintenance requirements.
+
+## ⚠️ Limitations
+
+- Model predictions depend on the quality, diversity, and labeling of the training dataset.
+- Performance may vary with lighting conditions, image quality, camera angles, and unfamiliar surface appearances.
+- Grad-CAM provides visual explanations but does not guarantee exact defect boundaries.
+- Image classification alone cannot determine actual pipeline structural integrity or establish whether a pipeline is safe to operate.
+- The system is an academic prototype and should not replace professional industrial inspection or engineering assessment.
